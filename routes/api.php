@@ -12,7 +12,7 @@ Route::get('/user', function (Request $request) {
 })->middleware('auth:sanctum');
 
 // Login Interaction
-Route::prefix('auth')->name('auth.')->group(function () {
+Route::prefix('authApi')->name('authApi.')->group(function () {
     Route::post('/login', [LoginController::class, 'login'])->name('login');
     Route::middleware('auth:sanctum')->post('/logout', [LoginController::class, 'logout']);
 
@@ -22,12 +22,12 @@ Route::prefix('auth')->name('auth.')->group(function () {
 
 Route::middleware('auth:sanctum')->group(function () {
     // Parking
-    Route::prefix('parking')->name('parking.')->group(function () {
+    Route::prefix('parkingApi')->name('parkingApi.')->group(function () {
         Route::get('/', [ParkingController::class, 'index'])->name('parking_public');
     });
 
     // Monthly Pass
-    Route::prefix('monthlyPass')->name('monthlyPass.')->group(function () {
+    Route::prefix('monthlyPassApi')->name('monthlyPassApi.')->group(function () {
         Route::get('/', [MonthlyPassController::class, 'index'])->name('monthly_pass_public');
     });
 });

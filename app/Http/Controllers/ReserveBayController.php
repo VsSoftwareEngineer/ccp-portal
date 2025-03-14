@@ -13,6 +13,8 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 use Maatwebsite\Excel\Facades\Excel;
 
+include_once app_path('constants.php');
+
 class ReserveBayController extends Controller
 {
 
@@ -28,7 +30,7 @@ class ReserveBayController extends Controller
     public function view($id)
     {
         $reserveBayId = $id;
-        $url = env('BASE_URL') . '/reservebay/single/' . $id;
+        $url = BASE_URL . '/reservebay/single/' . $id;
 
         // Using file_get_contents
         $data = file_get_contents($url);
@@ -56,7 +58,7 @@ class ReserveBayController extends Controller
     public function store(Request $request)
     {
         // Define the URLs for the monthly pass updates
-        $url = env('BASE_URL') . '/reservebay/public/create';
+        $url = BASE_URL . '/reservebay/public/create';
 
         // Validate the incoming request data for parking
         $validatedReserveBay = $request->validate([
@@ -207,7 +209,7 @@ class ReserveBayController extends Controller
     public function edit($id)
     {
         $reserveBayId = $id;
-        $url = env('BASE_URL') . '/reservebay/single/' . $id;
+        $url = BASE_URL . '/reservebay/single/' . $id;
 
         // Using file_get_contents
         $data = file_get_contents($url);
@@ -234,7 +236,7 @@ class ReserveBayController extends Controller
         // dd($request->all());
 
         // Define the URLs for the monthly pass updates
-        $url = env('BASE_URL') . '/reservebay/edit/' . $id;
+        $url = BASE_URL . '/reservebay/edit/' . $id;
 
         // Validate the incoming request data for parking
         $validatedReserveBay = $request->validate([
@@ -382,7 +384,7 @@ class ReserveBayController extends Controller
     public function destroy($id)
     {
         // Define the URL for the delete request
-        $url = env('BASE_URL') . '/reservebay/delete/' . $id;
+        $url = BASE_URL . '/reservebay/delete/' . $id;
 
         // Send a DELETE request to the URL
         $response = Http::delete($url);
@@ -413,7 +415,7 @@ class ReserveBayController extends Controller
     public function updateStatusApprove($id)
     {
         // Define the URLs for the reserve bay status updates
-        $url = env('BASE_URL') . '/reservebay/edit/status/' . $id;
+        $url = BASE_URL . '/reservebay/edit/status/' . $id;
 
         $validated['status'] = 'APPROVED';
 
@@ -423,7 +425,7 @@ class ReserveBayController extends Controller
         // Check if the parking update was successful
         if ($response->successful()) {
 
-            $url = env('BASE_URL') . '/reservebay/single/' . $id;
+            $url = BASE_URL . '/reservebay/single/' . $id;
 
             // Using file_get_contents
             $data = file_get_contents($url);
@@ -454,7 +456,7 @@ class ReserveBayController extends Controller
     public function updateStatusReject($id)
     {
         // Define the URLs for the reserve bay status updates
-        $url = env('BASE_URL') . '/reservebay/edit/status/' . $id;
+        $url = BASE_URL . '/reservebay/edit/status/' . $id;
 
         $validated['status'] = 'REJECTED';
 
@@ -464,7 +466,7 @@ class ReserveBayController extends Controller
         // Check if the parking update was successful
         if ($response->successful()) {
 
-            $url = env('BASE_URL') . '/reservebay/single/' . $id;
+            $url = BASE_URL . '/reservebay/single/' . $id;
 
             // Using file_get_contents
             $data = file_get_contents($url);
@@ -495,7 +497,7 @@ class ReserveBayController extends Controller
     public function updateStatusApproveView($id)
     {
         // Define the URLs for the reserve bay status updates
-        $url = env('BASE_URL') . '/reservebay/edit/status/' . $id;
+        $url = BASE_URL . '/reservebay/edit/status/' . $id;
 
         $validated['status'] = 'APPROVED';
 
@@ -505,7 +507,7 @@ class ReserveBayController extends Controller
         // Check if the parking update was successful
         if ($response->successful()) {
 
-            $url = env('BASE_URL') . '/reservebay/single/' . $id;
+            $url = BASE_URL . '/reservebay/single/' . $id;
 
             // Using file_get_contents
             $data = file_get_contents($url);
@@ -536,7 +538,7 @@ class ReserveBayController extends Controller
     public function updateStatusRejectView($id)
     {
         // Define the URLs for the reserve bay status updates
-        $url = env('BASE_URL') . '/reservebay/edit/status/' . $id;
+        $url = BASE_URL . '/reservebay/edit/status/' . $id;
 
         $validated['status'] = 'REJECTED';
 
@@ -546,7 +548,7 @@ class ReserveBayController extends Controller
         // Check if the parking update was successful
         if ($response->successful()) {
 
-            $url = env('BASE_URL') . '/reservebay/single/' . $id;
+            $url = BASE_URL . '/reservebay/single/' . $id;
 
             // Using file_get_contents
             $data = file_get_contents($url);
@@ -608,12 +610,12 @@ class ReserveBayController extends Controller
     private function fetchData()
     {
         // Fetch parking data
-        $url = env('BASE_URL') . '/reservebay/public';
+        $url = BASE_URL . '/reservebay/public';
         $data = file_get_contents($url);
         $this->data_reserve_bay = json_decode($data, true);
 
         // Fetch users data
-        $url = env('BASE_URL') . '/auth/users';
+        $url = BASE_URL . '/auth/users';
         $data = file_get_contents($url);
         $this->data_users = json_decode($data, true);
 

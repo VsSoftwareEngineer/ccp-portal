@@ -32,7 +32,7 @@ class Dashboard extends Component
 
     public function parkingPart()
     {
-        $url = env('BASE_URL') . '/parking/public';
+        $url = BASE_URL . '/parking/public';
         $data = file_get_contents($url);
         $decodedData = json_decode($data, true); // true for associative array
 
@@ -80,7 +80,7 @@ class Dashboard extends Component
 
     public function monthlyPassPart()
     {
-        $url = env('BASE_URL') . '/monthlyPass/public';
+        $url = BASE_URL . '/monthlyPass/public';
         $data = file_get_contents($url);
         $decodedData = json_decode($data, true); // true for associative array
 
@@ -130,7 +130,7 @@ class Dashboard extends Component
 
     public function reserveBayPart()
     {
-        $url = env('BASE_URL') . '/reserveBay/public';
+        $url = BASE_URL . '/reserveBay/public';
         $data = file_get_contents($url);
         $decodedData = json_decode($data, true); // true for associative array
 
@@ -169,7 +169,7 @@ class Dashboard extends Component
 
     public function compoundPart()
     {
-        $url = env('BASE_URL') . '/compound/public';
+        $url = BASE_URL . '/compound/public';
         $data = file_get_contents($url);
         $decodedData = json_decode($data, true); // true for associative array
 

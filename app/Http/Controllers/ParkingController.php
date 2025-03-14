@@ -28,7 +28,7 @@ class ParkingController extends Controller
     public function edit($id)
     {
         $parkingId = $id;
-        $url = env('BASE_URL') . '/parking/single/' . $id;
+        $url = BASE_URL . '/parking/single/' . $id;
 
         // Using file_get_contents
         $data = file_get_contents($url);
@@ -56,8 +56,8 @@ class ParkingController extends Controller
         // dd($request->all());
 
         // Define the URLs for the parking and transaction updates
-        $urlParking = env('BASE_URL') . '/parking/edit/' . $id;
-        $urlTransaction = env('BASE_URL') . '/transaction/edit/' . $transactionId;
+        $urlParking = BASE_URL . '/parking/edit/' . $id;
+        $urlTransaction = BASE_URL . '/transaction/edit/' . $transactionId;
 
         // Validate the incoming request data for parking
         $validatedParking = $request->validate([
@@ -112,7 +112,7 @@ class ParkingController extends Controller
     public function destroy($id)
     {
         // Define the URL for the delete request
-        $url = env('BASE_URL') . '/parking/delete/' . $id;
+        $url = BASE_URL . '/parking/delete/' . $id;
 
         // Send a DELETE request to the URL
         $response = Http::delete($url);
@@ -173,17 +173,17 @@ class ParkingController extends Controller
     private function fetchData()
     {
         // Fetch parking data
-        $url = env('BASE_URL') . '/parking/public';
+        $url = BASE_URL . '/parking/public';
         $data = file_get_contents($url);
         $this->data_parking = json_decode($data, true);
 
         // Fetch users data
-        $url = env('BASE_URL') . '/auth/users';
+        $url = BASE_URL . '/auth/users';
         $data = file_get_contents($url);
         $this->data_users = json_decode($data, true);
 
         // Fetch transactions data
-        $url = env('BASE_URL') . '/transaction/allTransactionWallet';
+        $url = BASE_URL . '/transaction/allTransactionWallet';
         $data = file_get_contents($url);
         $this->data_transactions = json_decode($data, true);
 

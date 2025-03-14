@@ -25,17 +25,17 @@ class ParkingExport implements FromCollection, WithHeadings
     private function fetchData()
     {
         // Fetch parking data
-        $url = env('BASE_URL') . '/parking/public';
+        $url = BASE_URL . '/parking/public';
         $data = file_get_contents($url);
         $this->data_parking = json_decode($data, true);
 
         // Fetch users data
-        $url = env('BASE_URL') . '/auth/users';
+        $url = BASE_URL . '/auth/users';
         $data = file_get_contents($url);
         $this->data_users = json_decode($data, true);
 
         // Fetch transactions data
-        $url = env('BASE_URL') . '/transaction/allTransactionWallet';
+        $url = BASE_URL . '/transaction/allTransactionWallet';
         $data = file_get_contents($url);
         $this->data_transactions = json_decode($data, true);
 

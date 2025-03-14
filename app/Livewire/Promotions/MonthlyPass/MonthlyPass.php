@@ -18,7 +18,7 @@ class MonthlyPass extends Component
     private function fetchData()
     {
         try {
-            $url = env('BASE_URL') . '/promotion/public';
+            $url = BASE_URL . '/promotion/public';
             $data = file_get_contents($url);
 
             if ($data) {

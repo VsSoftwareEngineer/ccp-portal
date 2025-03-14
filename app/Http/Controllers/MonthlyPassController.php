@@ -12,6 +12,8 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Http;
 use Maatwebsite\Excel\Facades\Excel;
 
+include_once app_path('constants.php');
+
 class MonthlyPassController extends Controller
 {
     protected $data_monthly_pass;
@@ -31,7 +33,7 @@ class MonthlyPassController extends Controller
     public function store(Request $request)
     {
         // Define the URLs for the monthly pass updates
-        $url = env('BASE_URL') . '/monthlyPass/public/create';
+        $url = BASE_URL . '/monthlyPass/public/create';
 
         // Validate the incoming request data for parking
         $validatedMonthlyPass = $request->validate([
@@ -78,7 +80,7 @@ class MonthlyPassController extends Controller
     public function edit($id)
     {
         $monthlyPassId = $id;
-        $url = env('BASE_URL') . '/monthlyPass/single/' . $id;
+        $url = BASE_URL . '/monthlyPass/single/' . $id;
 
         // Using file_get_contents
         $data = file_get_contents($url);
@@ -105,7 +107,7 @@ class MonthlyPassController extends Controller
         // dd($request->all());
 
         // Define the URLs for the monthly pass updates
-        $url = env('BASE_URL') . '/monthlyPass/edit/' . $id;
+        $url = BASE_URL . '/monthlyPass/edit/' . $id;
 
         // Validate the incoming request data for parking
         $validatedMonthlyPass = $request->validate([
@@ -148,7 +150,7 @@ class MonthlyPassController extends Controller
     public function destroy($id)
     {
         // Define the URL for the delete request
-        $url = env('BASE_URL') . '/monthlyPass/delete/' . $id;
+        $url = BASE_URL . '/monthlyPass/delete/' . $id;
 
         // Send a DELETE request to the URL
         $response = Http::delete($url);
@@ -210,12 +212,12 @@ class MonthlyPassController extends Controller
     private function fetchData()
     {
         // Fetch parking data
-        $url = env('BASE_URL') . '/monthlyPass/public';
+        $url = BASE_URL . '/monthlyPass/public';
         $data = file_get_contents($url);
         $this->data_monthly_pass = json_decode($data, true);
 
         // Fetch users data
-        $url = env('BASE_URL') . '/auth/users';
+        $url = BASE_URL . '/auth/users';
         $data = file_get_contents($url);
         $this->data_users = json_decode($data, true);
 

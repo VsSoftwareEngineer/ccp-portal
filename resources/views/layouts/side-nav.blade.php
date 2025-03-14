@@ -38,6 +38,13 @@
                     <div class="sb-nav-link-icon"><i class="fas fa-solid fa-tag"></i></div>
                     Compound
                 </a>
+
+                <div class="sb-sidenav-menu-heading">Analysis Data</div>
+                <a class="nav-link {{ request()->routeIs('power_bi') ? 'active' : '' }}"
+                    href="{{ route('power_bi') }}">
+                    <div class="sb-nav-link-icon"><i class="fas fa-solid fa-tag"></i></div>
+                    Power BI
+                </a>
             </div>
         </div>
         <div class="sb-sidenav-footer">

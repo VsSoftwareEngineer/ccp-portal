@@ -4,6 +4,8 @@ namespace App\Livewire\Promotions\Compound;
 
 use Livewire\Component;
 
+include_once app_path('constants.php');
+
 class Compound extends Component
 {
     protected $data_users;
@@ -18,7 +20,7 @@ class Compound extends Component
     private function fetchData()
     {
         try {
-            $url = env('BASE_URL') . '/promotion/public';
+            $url = BASE_URL . '/promotion/public';
             $data = file_get_contents($url);
 
             if ($data) {

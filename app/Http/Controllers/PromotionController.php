@@ -11,6 +11,8 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 
+include_once app_path('constants.php');
+
 class PromotionController extends Controller
 {
     public function index()
@@ -20,7 +22,7 @@ class PromotionController extends Controller
 
     public function view($id)
     {
-        $url = env('BASE_URL') . '/promotion/single/' . $id;
+        $url = BASE_URL . '/promotion/single/' . $id;
 
         // Using file_get_contents
         $data = file_get_contents($url);
@@ -46,7 +48,7 @@ class PromotionController extends Controller
     public function store(Request $request)
     {
         // Define the URLs for the monthly pass updates
-        $url = env('BASE_URL') . '/promotion/public/create';
+        $url = BASE_URL . '/promotion/public/create';
 
         // Validate the incoming request data
         $validatedData = $request->validate([
@@ -125,7 +127,7 @@ class PromotionController extends Controller
 
     public function edit($id)
     {
-        $url = env('BASE_URL') . '/promotion/single/' . $id;
+        $url = BASE_URL . '/promotion/single/' . $id;
 
         // Using file_get_contents
         $data = file_get_contents($url);
@@ -151,7 +153,7 @@ class PromotionController extends Controller
         // dd($request->all());
 
         // Define the URLs for the monthly pass updates
-        $url = env('BASE_URL') . '/promotion/edit/' . $id;
+        $url = BASE_URL . '/promotion/edit/' . $id;
 
         // Validate the incoming request data for parking
         $validatedData = $request->validate([
@@ -236,7 +238,7 @@ class PromotionController extends Controller
     public function destroy($id)
     {
         // Define the URL for the delete request
-        $url = env('BASE_URL') . '/promotion/delete/' . $id;
+        $url = BASE_URL . '/promotion/delete/' . $id;
 
         // Send a DELETE request to the URL
         $response = Http::delete($url);

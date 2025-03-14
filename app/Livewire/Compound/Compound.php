@@ -5,6 +5,8 @@ namespace App\Livewire\Compound;
 use DateTime;
 use Livewire\Component;
 
+include_once app_path('constants.php');
+
 class Compound extends Component
 {
     public $data_compound;
@@ -19,11 +21,11 @@ class Compound extends Component
 
     public function fetchData()
     {
-        $url = env('BASE_URL') . '/compound/public';
+        $url = BASE_URL . '/compound/public';
         $data = file_get_contents($url);
         $this->data_compound = json_decode($data, true); // true for associative array
 
-        $url = env('BASE_URL') . '/auth/users';
+        $url = BASE_URL . '/auth/users';
         $data = file_get_contents($url);
         $this->data_users = json_decode($data, true); // true for associative array
 

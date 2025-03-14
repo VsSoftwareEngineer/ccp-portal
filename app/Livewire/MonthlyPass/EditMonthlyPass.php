@@ -31,15 +31,15 @@ class EditMonthlyPass extends Component
 
     public function fetchData()
     {
-        $url = env('BASE_URL') . '/auth/users';
+        $url = BASE_URL . '/auth/users';
         $data = file_get_contents($url);
         $this->data_users = json_decode($data, true); // true for associative array
 
-        $url = env('BASE_URL') . '/pbt/public';
+        $url = BASE_URL . '/pbt/public';
         $data = file_get_contents($url);
         $this->data_pbt = json_decode($data, true); // true for associative array
 
-        $url = env('BASE_URL') . '/promotion/public';
+        $url = BASE_URL . '/promotion/public';
         $data = file_get_contents($url);
         $this->data_promotions = json_decode($data, true); // true for associative array
 

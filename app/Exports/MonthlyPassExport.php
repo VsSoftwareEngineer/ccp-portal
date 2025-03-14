@@ -24,12 +24,12 @@ class MonthlyPassExport implements FromCollection, WithHeadings
     private function fetchData()
     {
         // Fetch parking data
-        $url = env('BASE_URL') . '/monthlyPass/public';
+        $url = BASE_URL . '/monthlyPass/public';
         $data = file_get_contents($url);
         $this->data_monthly_pass = json_decode($data, true);
 
         // Fetch users data
-        $url = env('BASE_URL') . '/auth/users';
+        $url = BASE_URL . '/auth/users';
         $data = file_get_contents($url);
         $this->data_users = json_decode($data, true);
 

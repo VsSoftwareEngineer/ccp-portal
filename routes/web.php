@@ -6,6 +6,7 @@ use App\Http\Controllers\Auth\RequestPasswordController;
 use App\Http\Controllers\CompoundController;
 use App\Http\Controllers\MonthlyPassController;
 use App\Http\Controllers\ParkingController;
+use App\Http\Controllers\PowerBiController;
 use App\Http\Controllers\PromotionController;
 use App\Http\Controllers\PromotionCompoundController;
 use App\Http\Controllers\ReserveBayController;
@@ -48,6 +49,8 @@ Route::group(['middleware' => 'auth'], function () {
         return view('home.dashboard');
     })->name('home');
     Route::get('/logout', [LoginController::class, 'logout'])->name('logout');
+
+    Route::get('/power-bi', [PowerBiController::class, 'index'])->name('power_bi');
 
     // Parking
     Route::prefix('parking')

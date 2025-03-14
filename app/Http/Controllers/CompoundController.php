@@ -8,6 +8,8 @@ use DateTime;
 use Illuminate\Http\Request;
 use Maatwebsite\Excel\Facades\Excel;
 
+include_once app_path('constants.php');
+
 class CompoundController extends Controller
 {
 
@@ -22,7 +24,7 @@ class CompoundController extends Controller
     public function view($id)
     {
         $reserveBayId = $id;
-        $url = env('BASE_URL') . '/compound/single/' . $id;
+        $url = BASE_URL . '/compound/single/' . $id;
 
         // Using file_get_contents
         $data = file_get_contents($url);
@@ -30,7 +32,7 @@ class CompoundController extends Controller
         // Decode the JSON data if necessary
         $decodedData = json_decode($data, true); // true for associative array
 
-        $urlUser = env('BASE_URL') . '/auth/users';
+        $urlUser = BASE_URL . '/auth/users';
         $dataUser = file_get_contents($urlUser);
         $data_users = json_decode($dataUser, true); // true for associative array
 
@@ -114,12 +116,12 @@ class CompoundController extends Controller
     private function fetchData()
     {
         // Fetch compound data
-        $url = env('BASE_URL') . '/compound/public';
+        $url = BASE_URL . '/compound/public';
         $data = file_get_contents($url);
         $this->data_compound = json_decode($data, true);
 
         // Fetch users data
-        $url = env('BASE_URL') . '/auth/users';
+        $url = BASE_URL . '/auth/users';
         $data = file_get_contents($url);
         $this->data_users = json_decode($data, true);
 

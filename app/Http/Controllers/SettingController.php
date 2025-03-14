@@ -10,6 +10,8 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Validator;
 
+include_once app_path('constants.php');
+
 class SettingController extends Controller
 {
     public function index()
@@ -19,7 +21,7 @@ class SettingController extends Controller
 
     public function generateKey(Request $request)
     {
-        $url = env('BASE_URL') . '/payment/public/pay-key';
+        $url = BASE_URL . '/payment/public/pay-key';
 
         // Validate the incoming request data for pegepay
         $validate = $request->validate([
@@ -55,7 +57,7 @@ class SettingController extends Controller
     public function refreshAccessCode()
     {
 
-        $url = env('BASE_URL') . '/payment/public/refresh-token';
+        $url = BASE_URL . '/payment/public/refresh-token';
 
         // Send a POST request for access code pegepay
         $response = Http::post($url);
@@ -85,7 +87,7 @@ class SettingController extends Controller
     public function refreshFPX()
     {
 
-        $url = env('BASE_URL') . '/paymentfpx/public';
+        $url = BASE_URL . '/paymentfpx/public';
 
         // Send a POST request for fpx
         $response = Http::post($url);
