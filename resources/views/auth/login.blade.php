@@ -7,6 +7,44 @@
     <title>Login</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <style>
+        body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            background: url("{{ asset('assets/img/background_utama_image2.jpg') }}") no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        .bg-primary {
+            --bs-bg-opacity: 1;
+        }
+
+        /* Container to push the footer down */
+        .container-footer {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            /* Ensure the container takes full height of the viewport */
+            justify-content: space-between;
+        }
+
+        /* Footer Styling */
+        footer {
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            text-align: center;
+            padding: 10px 0;
+            width: 100%;
+        }
+
+        .content {
+            flex-grow: 1;
+            /* Ensures that the content area grows to take the available space */
+        }
+    </style>
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
         integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous">
     </script>
@@ -35,7 +73,7 @@
     @livewireStyles
 </head>
 
-<body style="background-color: #d6eaf8;">
+<body class="bg-primary">
 
     @if (session('status'))
         <div class="alert alert-success alert-dismissible fade show" role="alert" id="status-alert">
@@ -55,9 +93,17 @@
     @endif
 
 
-    <livewire:auth.login />
-
-    @livewireScripts
+    <!-- Page Wrapper -->
+    <div class="container-footer">
+        <div class="content">
+            <livewire:auth.login />
+            @livewireScripts
+        </div>
+        <!-- Footer -->
+        <footer>
+            <p>&copy; {{ Date::now()->format('Y') }} - Sistem Pengurusan CityCarPark (CCP). Develop by <b><em>Nafiz Mansor</em></b></p>
+        </footer>
+    </div>
 </body>
 
 </html>

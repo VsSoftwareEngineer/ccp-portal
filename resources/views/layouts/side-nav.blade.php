@@ -42,7 +42,7 @@
                 <div class="sb-sidenav-menu-heading">Analysis Data</div>
                 <a class="nav-link {{ request()->routeIs('power_bi') ? 'active' : '' }}"
                     href="{{ route('power_bi') }}">
-                    <div class="sb-nav-link-icon"><i class="fas fa-solid fa-tag"></i></div>
+                    <div class="sb-nav-link-icon"><i class="fa-solid fa-chart-simple"></i></div>
                     Power BI
                 </a>
             </div>

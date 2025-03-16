@@ -9,6 +9,17 @@
     <meta name="author" content="" />
     <title>Dashboard</title>
     <link href="https://cdn.jsdelivr.net/npm/simple-datatables@7.1.2/dist/style.min.css" rel="stylesheet" />
+    <style>
+        .sb-nav-fixed {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            background: url("{{ asset('assets/img/background_utama_image2.jpg') }}") no-repeat center center fixed;
+            background-size: cover;
+        }
+    </style>
     <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
     <!-- Include CSS -->
     <link rel="stylesheet" href="{{ asset('css/styles.css') }}">
