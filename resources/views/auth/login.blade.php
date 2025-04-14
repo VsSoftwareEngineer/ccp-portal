@@ -101,7 +101,7 @@
         </div>
         <!-- Footer -->
         <footer>
-            <p>&copy; {{ Date::now()->format('Y') }} - Sistem Pengurusan CityCarPark (CCP). Develop by <b><em>Nafiz Mansor</em></b></p>
+            <p>&copy; {{ Date::now()->format('Y') }} - Sistem Pengurusan CityCarPark (CCP). Develop by <a href="https://www.linkedin.com/in/muhammad-nafiz-mansor/" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: whitesmoke;"><b><em>Nafiz Mansor</em></b></a></p>
         </footer>
     </div>
 </body>

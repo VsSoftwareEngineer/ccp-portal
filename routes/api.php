@@ -14,6 +14,7 @@ Route::get('/user', function (Request $request) {
 // Login Interaction
 Route::prefix('authApi')->name('authApi.')->group(function () {
     Route::post('/login', [LoginController::class, 'login'])->name('login');
+    Route::post('/create-user', [LoginController::class, 'createUser'])->name('createUser');
     Route::middleware('auth:sanctum')->post('/logout', [LoginController::class, 'logout']);
 
 

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -41,6 +42,33 @@ class LoginController extends Controller
         }
 
         return response()->json(['message' => 'Invalid credentials.'], 401);
+    }
+
+    public function createUser(Request $request)
+    {
+        // Validate the request
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|string|email|max:255|unique:users',
+            'password' => 'required|string|min:6',
+        ]);
+
+        // Create the user
+        $user = User::create([
+            'name' => $request->input('name'),
+            'email' => $request->input('email'),
+            'password' => Hash::make($request->input('password')), // Hash the password
+        ]);
+
+        // Create token
+        $token = $user->createToken('authToken')->plainTextToken;
+
+        // Return success response with token
+        return response()->json([
+            'message' => 'User created successfully.',
+            'token' => $token,
+            'user' => $user
+        ], 201);
     }
 
     public function logout(Request $request)
