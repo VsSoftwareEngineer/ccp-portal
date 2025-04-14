@@ -63,7 +63,9 @@ class Parking extends Component
                 'noReceipt' => $parking['noReceipt'],
                 'plateNumber' => $parking['plateNumber'],
                 'pbt' => $parking['pbt'],
-                'location' => $parking['location'],
+                'state' => $parking['location'],
+                'area' => $parking['area'],
+                'location' => $parking['state'],
                 'createdAt' => $createdAt, // Use formatted date
                 'updatedAt' => (new DateTime($parking['updatedAt']))->format('d-m-Y H:i'), // Format updatedAt as well
             ];

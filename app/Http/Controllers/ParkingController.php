@@ -222,7 +222,9 @@ class ParkingController extends Controller
                 'transaction' => $transaction, // Store the transaction array
                 'plateNumber' => $parking['plateNumber'],
                 'pbt' => $parking['pbt'],
-                'location' => $parking['location'],
+                'state' => $parking['location'],
+                'area' => $parking['area'],
+                'location' => $parking['state'],
                 'amount' => $transaction['amount'] ?? 'N/A', // Use amount from transaction if available
                 'status' => $transaction['status'] ?? 'N/A', // Use status from transaction if available
                 'createdAt' => $createdAt, // Use formatted date

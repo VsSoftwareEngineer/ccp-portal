@@ -72,7 +72,9 @@
                                         <th>Name</th>
                                         <th>Plate Number</th>
                                         <th>PBT</th>
+                                        <th>Area</th>
                                         <th>Location</th>
+                                        <th>State</th>
                                         <th>Amount (RM)</th>
                                         <th>Status</th>
                                         <th>Created At</th>
@@ -88,7 +90,9 @@
                                             <td>{{ $data['user']['firstName'] }} {{ $data['user']['secondName'] }}</td>
                                             <td>{{ $data['plateNumber'] }}</td>
                                             <td>{{ $data['pbt'] }}</td>
+                                            <td>{{ $data['area'] }}</td>
                                             <td>{{ $data['location'] }}</td>
+                                            <td>{{ $data['state'] }}</td>
                                             <td>{{ number_format($data['transaction']['amount'], 2) }}</td>
                                             <td>{{ strtoupper($data['transaction']['status']) }}</td>
                                             <td>{{ $data['createdAt'] }}</td>
