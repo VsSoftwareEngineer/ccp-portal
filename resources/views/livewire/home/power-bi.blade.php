@@ -13,7 +13,7 @@
 
                 <div class="ratio ratio-16x9">
                     <iframe title="Hisvista Kuantan"
-                        src="https://app.powerbi.com/view?r=eyJrIjoiNWZhMDMxMTUtYzc4YS00YjEyLTg1ZDQtMDEzNmVmNGI1NmFlIiwidCI6ImUwYWJhMzE2LTg2ZDQtNDM5Mi05ZGZiLTA0OWU1NGRhOThkYyIsImMiOjEwfQ%3D%3D&hideNavigation=true"
+                        src="https://app.powerbi.com/view?r=eyJrIjoiZGViNDU0NjItOWNjMy00YTg1LTlkM2ItYzgxNDE2NTIzZmI0IiwidCI6ImUwYWJhMzE2LTg2ZDQtNDM5Mi05ZGZiLTA0OWU1NGRhOThkYyIsImMiOjEwfQ%3D%3D&filterPaneEnabled=false&navContentPaneEnabled=false&toolbarVisible=false"
                         frameborder="0" allowFullScreen="true"></iframe>
                 </div>
 
