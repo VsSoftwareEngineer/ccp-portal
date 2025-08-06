@@ -48,20 +48,20 @@
 
     <div id="layoutSidenav_content">
         @if (session('status'))
-            <div class="alert alert-success alert-dismissible fade show" role="alert" id="status-alert">
-                {{ session('status') }}
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-            </div>
+        <div class="alert alert-success alert-dismissible fade show" role="alert" id="status-alert">
+            {{ session('status') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
         @endif
 
         @if ($errors->any())
-            <div class="alert alert-danger" id="error-alert">
-                <ul>
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
-            </div>
+        <div class="alert alert-danger" id="error-alert">
+            <ul>
+                @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
         @endif
         <main>
             <div class="container-fluid px-4">
@@ -71,61 +71,6 @@
                 </ol>
             </div>
             <div class="container">
-                <div class="row">
-                    <!-- Pegeypay Card Column -->
-                    <div class="col-md-6 col-12">
-                        <div class="card mx-2 mb-4" style="width: 100%;">
-                            <div class="card-body">
-                                <h4 class="card-title">Pegeypay</h4>
-                                <h6 class="card-subtitle mb-4 text-body-secondary">To reset the QR of Pegeypay, follow
-                                    the steps below:</h6>
-                                <ul class="pegeypay-step">
-                                    <li>Key-in the Onboarding Key and press send button:</li>
-                                    <div class="mx-5">
-                                        <form action="{{ route('setting.setting_pegeypay') }}" method="POST">
-                                            @csrf
-                                            <div class="input-group mb-3">
-                                                <input type="text" name="onboarding_key" class="form-control"
-                                                    placeholder="Enter Onboarding Key" required>
-                                                <button class="btn btn-outline-primary" type="submit"
-                                                    id="button-addon2">Send</button>
-
-                                            </div>
-                                        </form>
-                                    </div>
-                                    <li>The access code on database need to be refresh, click the button below:</li>
-                                    <div class="mx-5">
-                                        <form action="{{ route('setting.setting_pegeypay_refresh') }}" method="POST">
-                                            @csrf
-                                            <button class="btn btn-primary" type="submit">Refresh Access Code</button>
-                                        </form>
-                                    </div>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- FPX Card Column -->
-                    <div class="col-md-6 col-12">
-                        <div class="card mx-2 mb-4" style="width: 100%;">
-                            <div class="card-body">
-                                <h4 class="card-title">FPX</h4>
-                                <h6 class="card-subtitle mb-4 text-body-secondary">To reset the FPX, follow the steps
-                                    below:</h6>
-                                <ul class="fpx-step">
-                                    <li>If the FPX not function, click the button below:</li>
-                                    <div class="mx-5">
-                                        <form action="{{ route('setting.setting_fpx_refresh') }}" method="POST">
-                                            @csrf
-                                            <button class="btn btn-primary" type="submit">Refresh FPX</button>
-                                        </form>
-                                    </div>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
                 <!-- Change Password Column -->
                 <div class="card mx-2 mb-4" style="width: 100%;">
                     <div class="card-body">

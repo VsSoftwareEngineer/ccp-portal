@@ -27,24 +27,6 @@
                             href="{{ route('reserveBay.reserve_bay') }}">Reserve Bay</a>
                     </nav>
                 </div>
-                <div class="sb-sidenav-menu-heading">Promotion</div>
-                <a class="nav-link {{ request()->routeIs('promotion.promotion.monthly_pass') ? 'active' : '' }}"
-                    href="{{ route('promotion.promotion.monthly_pass') }}">
-                    <div class="sb-nav-link-icon"><i class="fas fa-solid fa-tag"></i></div>
-                    Monthly Pass
-                </a>
-                <a class="nav-link {{ request()->routeIs('promotion.compound.compound') ? 'active' : '' }}"
-                    href="{{ route('promotion.compound.compound') }}">
-                    <div class="sb-nav-link-icon"><i class="fas fa-solid fa-tag"></i></div>
-                    Compound
-                </a>
-
-                <div class="sb-sidenav-menu-heading">Analysis Data</div>
-                <a class="nav-link {{ request()->routeIs('power_bi') ? 'active' : '' }}"
-                    href="{{ route('power_bi') }}">
-                    <div class="sb-nav-link-icon"><i class="fa-solid fa-chart-simple"></i></div>
-                    Power BI
-                </a>
             </div>
         </div>
         <div class="sb-sidenav-footer">

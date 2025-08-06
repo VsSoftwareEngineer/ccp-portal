@@ -56,8 +56,7 @@
                             <img src="{{ asset('assets/img/traffic_management.jpg') }}" alt="Traffic Management System">
                             <div class="container-card">
                                 <h6><b>Traffic Management</b></h6>
-                                <a class="btn btn-outline-secondary btn-custom" href="https://traffic-management.vista-summerose.com"
-                                    target="_blank">Buka</a>
+                                <a class="btn btn-outline-secondary btn-custom" href="#" target="_blank">Buka</a>
                             </div>
                         </div>
 
@@ -73,8 +72,8 @@
                             <img src="{{ asset('assets/img/call_center_image.jpg') }}" alt="Handheld Manager MBK">
                             <div class="container-card">
                                 <h6><b>Pengurusan CityCarPark (CCP)</b></h6>
-                                <a class="btn btn-outline-secondary btn-custom" href="https://mbk-myenforcement.vista-summerose.com/"
-                                    target="_blank">Buka</a>
+                                <a class="btn btn-outline-secondary btn-custom" href="#
+                                    target=" _blank">Buka</a>
                             </div>
                         </div>
                     </div>
